@@ -31,9 +31,9 @@ jobs:
                   sudo apt-get install -y ffmpeg
 
             - name: Install mise
-              uses: jdx/mise-action@v5.2.9
+              uses: jdx/mise-action@v5.8.0
               with:
-                  version: 2026.10.2
+                  version: 2026.12.20
                   cache: true
                   install: false
                   persist_github_token: true
@@ -58,6 +58,9 @@ jobs:
 
             - name: Run CI checks
               run: mise run ci
+              env:
+                  # The GitHub file tests hit the API rate limit without a token.
+                  GITHUB_TOKEN: ${{ github.token }}
 
             - name: Build package
               run: mise run build

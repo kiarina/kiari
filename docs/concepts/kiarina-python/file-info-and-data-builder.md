@@ -48,6 +48,10 @@ Before each agent run, files are generally processed in this order:
 5. Remove or shrink non-pinned files to fit chat limits.
 6. Prepare provider assets for media and PDFs.
 
+A prepared file carries `asset_uri` and `asset_hash`, the SHA-256 of the contents at that
+URI. They are set together, with `FileInfo.with_asset()`; a `FileInfo` with only one of them
+does not validate. `file_hash` stays the hash of the original file.
+
 ## Capability-Aware PDF and Video Analysis
 
 PDF and video builders default to `analysis_enabled=False`. When enabled they produce a

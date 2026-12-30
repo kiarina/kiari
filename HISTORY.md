@@ -1,5 +1,19 @@
 # HISTORY
 
+## 2026-12-31: 依存の定期保守と、kiarina-python の文書の同期
+
+- kiarina を `1c115c35`（2.43.0）から `91be2525`（2.50.2）へ、ほかの依存も lock を全部上げた。pypdf 7.4.2・filelock 4.7.0 で
+  security alert が直る。Pillow 13.0.0 の alert（CVE-2026-137940）は直った版がまだ無い
+- main の CI の失敗（2026-12-05）は、GitHub のファイルを取るテストが token なしの API の rate limit（403）に当たったものだった。
+  CI と release の workflow のテストの段に `GITHUB_TOKEN` を渡した
+- mypy 2.5 が `asyncio.to_thread(click.edit, ...)` を bytes の overload と取り違えるので、lambda で呼ぶ形にした。動きは同じ
+- kiarina 2.46.0 で `gpt-6.1-sol` が消えたので、help と profile のひな形の例を `gpt-sol` にした
+- `docs/concepts/kiarina-python/` を lock の版へ同期した。runner は 2.21.0、base は 2.28.0 から、
+  11 パッケージに広がっていたずれを解消し、`tasks/kiarina-docs-sync-runner-base.md` を閉じた
+- croniter 8 は有効な cron 式の一部の意味を変えるため入れず、`tasks/croniter-8.md` に残した
+- 確かめたこと: `mise run ci`（561 passed / 9 skipped）、外部エディタの経路、`GITHUB_TOKEN` ありの GitHub のテスト、streamlit の headless 起動。
+  画面と実 LLM の呼び出しは確かめていない
+
 ## 2026-11-03: Sectionのresize修正をgit依存へ取り込む
 
 - kiarina-pythonのgit参照を`5b3ebab1`から`4aed3a00`へ更新した。同一リポジトリに由来するkiarina群29件のpinだけを更新し、それ以外のpackageのversion/sourceは不変であることを確認した。

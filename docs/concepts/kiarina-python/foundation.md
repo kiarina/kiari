@@ -10,6 +10,7 @@ See [Documented Versions](overview.md#documented-versions) for the assumed versi
 | Module | Responsibility |
 | --- | --- |
 | `kiarina.agi.run_context` | `RunContext` and `RunContextSettings` for execution identity and timezone |
+| `kiarina.agi.clock` | The process-wide clock: `get_clock()`, and `set_clock()` to replace it with a simulated time |
 | `kiarina.agi.cost_recorder` | Cost aggregation contract and registry |
 | `kiarina.agi.cost_logger` | Cost logging contract; kiari implementations are under `kiari/impl/cost_logger_impl/` |
 | `kiarina.agi.cost_record`, `cost_utils` | Cost data and calculations |
@@ -31,6 +32,7 @@ normalization belong to data-builder.
 | `kiarina.agi.event` | Streaming `Event` values emitted by agent runs |
 | `kiarina.agi.content`, `display_content` | Provider content and display content |
 | `kiarina.agi.file_info`, `file_info_pool`, `file_bundle` | Attachment metadata and alternatives |
+| `kiarina.agi.memory_graph` | Working memory: `MemoryGraph` and its `MemorySearchHit` search results |
 | `kiarina.agi.tool_info` | Tool definition metadata |
 | `kiarina.agi.chat_limits`, `chat_estimates` | Context limits and estimates |
 | `kiarina.agi.embedding` | Embedding data types |
@@ -59,14 +61,16 @@ disabled; see [FileInfo and Data Builder](file-info-and-data-builder.md) for set
 ## kiarina-agi-file: Files, Caches, and Repositories
 
 This package contains file abstractions, asset caches, asset repositories, and local
-repositories used for attachments and generated artifacts.
+repositories used for attachments and generated artifacts. `touch()` on an asset or local
+repository marks a file as just used, so that stores can expire unused files.
 
 ## kiarina-agi-text: Chat and Text Embeddings
 
 | Module | Responsibility |
 | --- | --- |
 | `kiarina.agi.chat_model`, `chat_provider` | Chat model and provider contracts, including `ChatOptions` |
-| `kiarina.agi.chat_provider_impl` | Providers named after what they call: `openai`, `anthropic`, `anthropic_vertex`, and `google` call the vendor SDKs directly; `codex` and `claude_code` run Codex and Claude Code with the local subscription logins; `mock` |
+| `kiarina.agi.chat_provider_impl` | Providers named after what they call: `openai`, `anthropic`, `anthropic_vertex`, and `google` call the vendor SDKs directly; `codex` and `claude_code` run Codex and Claude Code with the local subscription logins; `proxy` calls a chat proxy; `mock` |
+| `kiarina.agi.chat_proxy` | HTTP server that runs requests on its own chat models (`chat-proxy` extra, not part of `all`) |
 | `kiarina.agi.chat_content` | Converts message contents and files into provider content parts |
 | `kiarina.agi.chat_logger` | Chat logging contract; kiari implementations are under `kiari/impl/chat_logger_impl/` |
 | `kiarina.agi.text_embedding_model`, `text_embedding_provider` | Text embedding abstractions |
@@ -75,6 +79,13 @@ A provider can keep state on the `AIMessage` it returns (`ChatProviderState` in
 `metadata["chat_provider"]`): `codex` keeps its thread, and `anthropic`, `openai`, and
 `google` keep reasoning to send back. It is used only while the history up to that
 message is unchanged, so kiari's history edits are safe; kiari saves it with the history.
+
+A provider raises `UsageLimitError`, a `RuntimeError`, when `codex` or `claude_code` reaches the
+rate limit or usage limit of its account. It carries `kind`, `window`, and `resets_at`.
+
+Each chat provider call records its cost through `ChatProviderContext.add_cost_record()`.
+`codex` and `claude_code` record what the call would cost on the API, not what the
+subscription charges.
 
 Provider cost records may distinguish tiered pricing and prompt-cache write costs. Cost
 loggers and recorders must preserve the provider's full cost breakdown rather than assume

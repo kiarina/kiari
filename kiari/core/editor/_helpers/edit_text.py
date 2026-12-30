@@ -1,5 +1,5 @@
 import asyncio
-from typing import Any, Literal, cast
+from typing import Any, Literal
 
 import click
 from prompt_toolkit.enums import EditingMode
@@ -56,12 +56,6 @@ async def _edit_with_external_editor(
     *,
     extension: str,
 ) -> str | None:
-    return cast(
-        str | None,
-        await asyncio.to_thread(
-            click.edit,
-            text=initial,
-            extension=extension,
-            require_save=True,
-        ),
+    return await asyncio.to_thread(
+        lambda: click.edit(text=initial, extension=extension, require_save=True)
     )

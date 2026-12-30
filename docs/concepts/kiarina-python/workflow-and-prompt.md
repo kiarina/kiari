@@ -45,9 +45,7 @@ Implementations and tests are under `section_impl/`, `tests/section/`, and
 
 ### Resize contract
 
-The current lock includes the Section resize changes introduced in kiarina-python
-`4aed3a00`, beyond the published `kiarina-agi-flow` 2.11.0 behavior. Check the git source in
-`uv.lock`, not only the package version, when reproducing this behavior.
+This contract requires `kiarina-agi-flow` 2.37.0 or later.
 
 Subclasses of `BaseSection` implement `async _resize(reduce)`, not `resize`. The public
 `resize(reduce)` async iterator calls this hook and clears cached estimates in `finally`,

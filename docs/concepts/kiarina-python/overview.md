@@ -114,28 +114,27 @@ These versions correspond to the kiari `uv.lock` reviewed for this documentation
 
 | Package | Documented version |
 | --- | --- |
-| kiarina (meta) | 2.36.1 |
-| kiarina-agi-audio | 2.28.0 |
-| kiarina-agi-base | 2.28.0 |
-| kiarina-agi-data | 2.36.0 |
-| kiarina-agi-data-builder | 2.32.0 |
-| kiarina-agi-file | 2.32.0 |
-| kiarina-agi-flow | 2.11.0 |
-| kiarina-agi-image | 2.28.0 |
-| kiarina-agi-runner | 2.21.0 |
-| kiarina-agi-text | 2.36.1 |
-| kiarina-agi-tool | 2.22.0 |
-| kiarina-agi-video | 2.28.0 |
+| kiarina (meta) | 2.50.2 |
+| kiarina-agi-audio | 2.42.0 |
+| kiarina-agi-base | 2.45.0 |
+| kiarina-agi-data | 2.47.0 |
+| kiarina-agi-data-builder | 2.42.0 |
+| kiarina-agi-file | 2.41.0 |
+| kiarina-agi-flow | 2.37.0 |
+| kiarina-agi-image | 2.42.0 |
+| kiarina-agi-runner | 2.38.0 |
+| kiarina-agi-text | 2.50.2 |
+| kiarina-agi-tool | 2.40.0 |
+| kiarina-agi-video | 2.42.0 |
 | kiarina-currency | 2.3.1 |
 | kiarina-i18n | 2.3.1 |
 | kiarina-lib-anthropic | 2.3.1 |
 | kiarina-lib-cloudflare | 2.3.1 |
 | kiarina-lib-cloudflare-d1 | 2.3.1 |
-| kiarina-lib-falkordb | 2.28.0 |
 | kiarina-lib-firebase | 2.27.0 |
 | kiarina-lib-firebase-firestore | 2.27.0 |
 | kiarina-lib-firebase-rtdb | 2.30.1 |
-| kiarina-lib-google | 2.8.0 |
+| kiarina-lib-google | 2.42.0 |
 | kiarina-lib-openai | 2.3.1 |
 | kiarina-lib-redis | 2.3.1 |
 | kiarina-lib-redisearch | 2.28.0 |

@@ -149,13 +149,12 @@ docs 参照ガイドと同じく、ファイルの追加・削除のたびにこ
 
 - [kiapi の Web 検索が空結果になる原因を確認する](tasks/kiapi-web-search-empty-result.md)
   — 通常テストが 1 件失敗したままになっている
-- [kiarina-agi-runner と kiarina-agi-base の文書を lock の版に同期する](tasks/kiarina-docs-sync-runner-base.md) — 2026-11-09 の更新でずれが 11 パッケージに広がった
-  — Documented Versions が 2.21.0・2.28.0 のまま（lock は 2.34.0）
 
 ### 後回し（着手の時期を決めるだけ。着手すると決めたら「次に着手・進行中」へ移す）
 
 - [merge 済み config yaml を出力するコマンドを追加する](tasks/config-merge-output-command.md)
   — 着手条件なし。設定周りを触る機会に合わせて消化してよい
+- [croniter 8 を許すか決める](tasks/croniter-8.md) — 一部の cron 式の意味が変わるので、kiarina の判断待ち
 
 ### 待ち（`waiting/`）
 

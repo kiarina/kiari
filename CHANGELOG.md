@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Allow Pillow 13 (`pillow>=11.3.0,<14`).
 - Allow croniter 7 (`croniter>=6.0.0,<8`).
+- Use `gpt-sol` as the example chat model in the `--chat-model` help and the profile template.
+  kiarina 2.46.0 removed the `gpt-6.1-sol` preset and added this alias.
 
 ## [0.6.0] - 2026-10-15
 

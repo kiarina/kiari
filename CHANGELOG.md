@@ -6,11 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-01
+
 ### Changed
 
 - Require `chrome-bridge-sdk>=0.7,<0.8` (Chrome Bridge 0.7, extension 0.6.0 or later), so the
   `chrome` tool works with a running 0.7 server. It no longer works with a 0.6 server. The
   actions and their arguments are the same. Tabs in the tool's output also list `previous_ids`.
+- Require `kiarina[all]>=2.50.2`. The example chat model `gpt-sol` needs 2.46.0 or later.
 - Allow Pillow 13 (`pillow>=11.3.0,<14`).
 - Allow croniter 7 (`croniter>=6.0.0,<8`).
 - Use `gpt-sol` as the example chat model in the `--chat-model` help and the profile template.

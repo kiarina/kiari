@@ -13,7 +13,7 @@ See [Tool Implementation Patterns](tool-implementation-patterns.md) and
 flowchart LR
     Agent["kiarina agent"] --> Tool["kiari chrome tool"]
     Tool --> Adapter["kiari.lib.chrome"]
-    Adapter --> SDK["chrome-bridge-sdk 0.6.x"]
+    Adapter --> SDK["chrome-bridge-sdk 0.7.x"]
     SDK --> Server["loopback server"]
     Server --> Extension["Chrome extension"]
     Extension --> Chrome["user Chrome"]
@@ -89,6 +89,10 @@ sequenceDiagram
     T-->>A: formatted output
 ```
 
+With SDK 0.7 a session holds the shared target, not the whole browser. Page actions act on
+that target: kiari does not pass the SDK's optional `tab_id`. Clients that name a tab in each
+call run beside the session and do not change the target.
+
 Leases are not retained across actions. Other clients may change targets or documents
 between calls, so every action must work from current state. `session_wait_timeout`
 controls acquisition. kiari does not automatically retry actions.
@@ -109,8 +113,8 @@ observe current state before repeating a mutation.
 ## Snapshots and Strict Refs
 
 A ref belongs to one browser, tab, and document, and lasts as long as its element: it
-stays usable across newer snapshots and other operations, and with extension 0.6.0 or later
-also across selecting another tab and back.
+stays usable across newer snapshots and other operations, and across selecting another tab
+and back.
 It is refused while its tab is not the target, and becomes stale when its tab navigates, a
 browser dialog opens there, or its element leaves the page or changes role or name.
 
@@ -128,7 +132,7 @@ On a stale-ref error, refresh the snapshot before deciding whether to retry.
 | --- | --- |
 | Snapshot | URL, title, generation, browser ID, plus accessibility tree as text `FileInfo` |
 | Dialog | Page metadata, dialog fields, strict ref, and allowed actions |
-| Instances, tabs, downloads, recordings | snake_case JSON |
+| Instances, tabs, downloads, recordings | snake_case JSON; a tab carries `previous_ids`, the IDs it had before Chrome gave it a new one, which still name it |
 | Console entries | One JSON object per line |
 | Key press and fixed wait | Short text |
 | Recorded result | Operation result plus recording metadata |
@@ -181,7 +185,8 @@ use safe filenames and account for existing artifacts before retrying.
 ## Real-Environment Integration Test
 
 Mocks cannot detect compatibility regressions among the SDK, server, and extension. Run
-the costly integration test with a compatible extension (0.5.0 or later for SDK 0.6.x) connected to local Chrome:
+the costly integration test with a compatible extension (0.6.0 or later for SDK 0.7.x) connected
+to local Chrome:
 
 ```sh
 make chrome_test
@@ -193,6 +198,10 @@ Normal tests and CI skip it. The integration test verifies all 24 actions are re
 real instance and tab access, inactive target behavior, target recreation, readiness,
 strict-ref clicking, dialog handling, console/screenshot formatting, and cleanup of only
 test-owned tabs. Never leave the user's active tab changed.
+
+The SDK accepts only a server of its own minor version, whoever started it. To test without the
+user's Chrome or a server that runs on the default port, connect an extension of an isolated
+browser to another port and set `KIARI_CHROME_PORT`.
 
 ## Update Checklist
 

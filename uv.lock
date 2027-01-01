@@ -443,7 +443,7 @@ wheels = [
 
 [[package]]
 name = "chrome-bridge-mcp"
-version = "0.6.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
@@ -451,22 +451,22 @@ dependencies = [
     { name = "uvicorn" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/df/0b/27fccfe33d9e6920b5dbdb90c0899860f2ec7f556450baaa2073382343bc/chrome_bridge_mcp-0.6.0.tar.gz", hash = "sha256:38c509e05a651ddc8aee520a91f29ec8cdb8a4e4e896cef87cc11f5a88fc568e", size = 22583, upload-time = "2026-10-15T13:57:04.671Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f8/02/6837de9dc8cb322e395f2039d36218ab68747d44435b5da41cd82864feda/chrome_bridge_mcp-0.7.0.tar.gz", hash = "sha256:8ed74443fa91ded654090414d65c443f6d904863c7659e379d8152b2052548d0", size = 25531, upload-time = "2027-01-01T00:37:56.181Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5d/3e/dc1267cdaa2d3984eb1afc386ac075ec42adeb5247d5f1cfe6125b390a8f/chrome_bridge_mcp-0.6.0-py3-none-any.whl", hash = "sha256:3d789d50bebbc7a2d0f177ab69ae10d4f389dd5936d3978c8f3cbe09ed6c5431", size = 24900, upload-time = "2026-10-15T13:57:02.06Z" },
+    { url = "https://files.pythonhosted.org/packages/be/7d/8f7020bd5e8222e7d104733f0aecc422771010c47402c8a7bf76221d9e18/chrome_bridge_mcp-0.7.0-py3-none-any.whl", hash = "sha256:208e2e35eb2b849a2f3d0fe3692876380eea57ec7b31267019367f8bf8be5a61", size = 27627, upload-time = "2027-01-01T00:37:54.216Z" },
 ]
 
 [[package]]
 name = "chrome-bridge-sdk"
-version = "0.6.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "chrome-bridge-mcp" },
     { name = "httpx2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/79/b5511eac0d77f1de510c29514daf64ebbe4a811afdb42ce028322c65a4ac/chrome_bridge_sdk-0.6.0.tar.gz", hash = "sha256:54f605a8a07aa1379884777d20fb2664fabe15c8a26ddf515cacfd9b3e0e999d", size = 10953, upload-time = "2026-10-15T13:57:05.601Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/9d/b0b99f16cd060edcb629dffecb0c6891a73aef543355d8a19ac32622882f/chrome_bridge_sdk-0.7.0.tar.gz", hash = "sha256:5881958c884b82bc279872488f954dbdc61ef8d676b9f9cdcdaa3de6a6695eb3", size = 11402, upload-time = "2027-01-01T00:37:56.949Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/7a/c652ae26f9dff3b602c1e820c2579b111faaee6a3f1e74ff8e7b0a84cccb/chrome_bridge_sdk-0.6.0-py3-none-any.whl", hash = "sha256:ac1cca1e8f9e6fca5a0309dbbd17103e3b5decbb9c949d7e343531e7c15c3f54", size = 11249, upload-time = "2026-10-15T13:57:03.199Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/a8/6c3352b51e1bc200ee85d6634b68d99adaae9176609ee8fdc54a7b51b8ca/chrome_bridge_sdk-0.7.0-py3-none-any.whl", hash = "sha256:964b5b62b0fe3fc02fd2b131c8579e09ac95f38f36f7c9a97926191892639a11", size = 11533, upload-time = "2027-01-01T00:37:55.272Z" },
 ]
 
 [[package]]
@@ -1435,7 +1435,7 @@ requires-dist = [
     { name = "aiofiles", specifier = ">=25.1.0,<26" },
     { name = "aiohttp", specifier = ">=3.12.0,<4" },
     { name = "audioop-lts", marker = "python_full_version >= '3.13'", specifier = ">=0.2.2" },
-    { name = "chrome-bridge-sdk", specifier = ">=0.6,<0.7" },
+    { name = "chrome-bridge-sdk", specifier = ">=0.7,<0.8" },
     { name = "click", specifier = ">=8.2.1,<9" },
     { name = "croniter", specifier = ">=6.0.0,<8" },
     { name = "fastapi", specifier = ">=0.133.0,<1" },

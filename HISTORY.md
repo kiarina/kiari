@@ -1,5 +1,13 @@
 # HISTORY
 
+## 2027-01-01: chrome-bridge-sdk 0.7 に追随（未公開）
+
+- 作業 PC: MacBook Pro M1 Max
+- 制約を `chrome-bridge-sdk>=0.7,<0.8` に上げ、lock は chrome-bridge の 2 つだけを 0.7.0 にした。README と `docs/concepts/chrome-tool-and-bridge.md` の版・session の範囲・`previous_ids` を直した。製品のコードは変えていない
+- 道具の引数は変わらない。出力は、タブの一覧に `previous_ids` が増える。SDK の `tab_id`（操作ごとにタブを名指しする形）は使っていない
+- 確かめたこと: `mise run ci`（561 passed / 9 skipped）、実物の結合テスト（専用の Chromium と別の port。拡張機能 0.6.0 と 0.7.0 で 6 件ずつ通過、サーバーは SDK が起こした 0.7.0）。普段の Chrome では流していない
+- 公開は `tasks/release-v0-7-0.md`
+
 ## 2026-12-31: 依存の定期保守と、kiarina-python の文書の同期
 
 - kiarina を `1c115c35`（2.43.0）から `91be2525`（2.50.2）へ、ほかの依存も lock を全部上げた。pypdf 7.4.2・filelock 4.7.0 で

@@ -147,7 +147,6 @@ docs 参照ガイドと同じく、ファイルの追加・削除のたびにこ
 
 ### 次に着手・進行中
 
-- [v0.7.0 を公開する（chrome-bridge-sdk 0.7 への追随）](tasks/release-v0-7-0.md) — kiarina に公開してよいかを聞く
 - [kiapi の Web 検索が空結果になる原因を確認する](tasks/kiapi-web-search-empty-result.md)
   — 通常テストが 1 件失敗したままになっている
 

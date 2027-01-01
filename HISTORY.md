@@ -1,12 +1,16 @@
 # HISTORY
 
-## 2027-01-01: chrome-bridge-sdk 0.7 に追随（未公開）
+## 2027-01-01: v0.7.0 リリース（chrome-bridge-sdk 0.7 に追随）
 
 - 作業 PC: MacBook Pro M1 Max
 - 制約を `chrome-bridge-sdk>=0.7,<0.8` に上げ、lock は chrome-bridge の 2 つだけを 0.7.0 にした。README と `docs/concepts/chrome-tool-and-bridge.md` の版・session の範囲・`previous_ids` を直した。製品のコードは変えていない
 - 道具の引数は変わらない。出力は、タブの一覧に `previous_ids` が増える。SDK の `tab_id`（操作ごとにタブを名指しする形）は使っていない
 - 確かめたこと: `mise run ci`（561 passed / 9 skipped）、実物の結合テスト（専用の Chromium と別の port。拡張機能 0.6.0 と 0.7.0 で 6 件ずつ通過、サーバーは SDK が起こした 0.7.0）。普段の Chrome では流していない
-- 公開は `tasks/release-v0-7-0.md`
+- 急いだ理由: SDK は同じ minor のサーバーとしか組めず、Spirits アプリの本番が 2027-01-01 に Chrome Bridge 0.7.0 になって、kiari 0.6.0 はその PC の 8765 で `chrome` の道具を使えなくなっていた
+- 道具の引数は同じだが、0.6 系のサーバーと組めなくなるので、0.6.0 のときと同じく minor を上げた。`kiarina[all]` の下限は 2.50.2（例に使う `gpt-sol` が 2.46.0 からのため）
+- kiarina の了承（2027-01-01「公開して」）で公開した（`5136164`、tag `v0.7.0`）。公開済みの kiarina だけの環境（`UV_NO_SOURCES=1`）でも lint とテストが通った
+- 使う側: kiari-plugins（`cc548e8`。17 のコマンドの `--help` まで）と、spirits-garden の `projects/cognition-node` の lock（`ca30912ca`）を 0.7.0 にした。MacBook Pro の `kiari` コマンドも 0.7.0 にし、Spirits アプリの 8765 のサーバーからタブの一覧を読めた（拡張機能 0.6.0。そのとき開いていたタブは 0）
+- `tasks/release-v0-7-0.md` を閉じた
 
 ## 2026-12-31: 依存の定期保守と、kiarina-python の文書の同期
 

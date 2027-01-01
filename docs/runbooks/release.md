@@ -69,6 +69,17 @@ Configure PyPI Trusted Publishing with:
 - Workflow: `.github/workflows/release-pypi.yml`
 - Environment: `pypi`
 
+### Check what was published
+
+`https://pypi.org/pypi/kiari/json` can keep answering with the previous version right
+after the workflow succeeds. Ask for the version itself, then install it somewhere
+clean:
+
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' https://pypi.org/pypi/kiari/0.1.0/json
+uv tool run --refresh-package kiari --from 'kiari==0.1.0' kiari --help
+```
+
 ## Manual Publication
 
 Manual publication uses the local PyPI API token available to `uv publish`.

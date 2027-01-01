@@ -8,7 +8,8 @@
 
 ## 公開するとき（`docs/runbooks/release.md`）
 
-1. `UV_NO_SOURCES=1` の sync と CI が通ることを見る（公開済みの kiarina だけで動くか）
+1. 公開済みの kiarina だけで動くか（`UV_NO_SOURCES=1` の sync・lint・テスト）: PyPI の kiarina 2.50.2 で通った（2027-01-01、561 passed / 9 skipped）。日が空いたらもう一度見る。
+   `kiarina[all]` の下限は 2.36.1 のまま。help と profile のひな形の例 `gpt-sol` は 2.46.0 からなので、下限を 2.50.2 に上げて出す（勧め）
 2. `mise run pyproject:bump-version 0.7.0`、`mise run changelog:bump-version 0.7.0`、`mise run ci`
 3. `pyproject.toml`・`CHANGELOG.md`・`uv.lock` を commit（`chore: release v0.7.0`）し、tag `v0.7.0` を push する。`release-pypi.yml` が GitHub Release と PyPI へ出す
 4. PyPI に出たのを見てから、kiari-plugins と spirits-garden の `projects/cognition-node` の lock を更新する
